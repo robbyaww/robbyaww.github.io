@@ -1,0 +1,480 @@
+/* ==========================================================================
+   Design tokens
+   Dark minimal — restrained grayscale hierarchy, Swift-orange as the single
+   accent (grounded in the subject: a Swift engineer).
+   ========================================================================== */
+:root {
+  /* Dark is the default theme — also the no-JS fallback (no data-theme set) */
+  --bg: #0a0a0b;
+  --surface: #131316;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text-1: #ededef;
+  --text-2: #a3a3ad;
+  --text-3: #6e6e78;
+  --accent: #f2673f; /* tempered Swift orange */
+  --selection: color-mix(in srgb, var(--accent) 28%, transparent);
+  color-scheme: dark;
+
+  /* The Swift snippet stays dark in both themes — its syntax colors are
+     tuned for a dark surface, and it reads as a deliberate focal card. */
+  --code-bg: #131316;
+  --code-border: rgba(255, 255, 255, 0.08);
+  --code-text: #a3a3ad;
+  --code-str: #f2673f;
+
+  --font-sans: "Geist", -apple-system, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", monospace;
+  --font-serif: "Instrument Serif", Georgia, serif;
+
+  /* Motion — strong custom curves (built-in easings are too weak) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+
+  --col: 44rem;
+}
+
+/* Light theme — warm off-white, deeper accent for text contrast */
+:root[data-theme="light"] {
+  --bg: #fcfcfb;
+  --surface: #f1f1ef;
+  --border: rgba(0, 0, 0, 0.10);
+  --border-strong: rgba(0, 0, 0, 0.20);
+  --text-1: #1a1a1c;
+  --text-2: #52525b;
+  --text-3: #6e6e76;
+  --accent: #d0451f; /* deepened Swift orange — readable on light */
+  --selection: color-mix(in srgb, var(--accent) 18%, transparent);
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text-1);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  padding: 0 1.5rem;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+}
+
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.12em;
+  color: var(--text-1);
+}
+
+a { color: var(--text-1); }
+
+::selection { background: var(--selection); }
+
+/* ==========================================================================
+   Top bar
+   ========================================================================== */
+.top {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: 1.25rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: var(--text-2);
+}
+
+.top__right {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.top__time { font-variant-numeric: tabular-nums; }
+
+/* Theme toggle — sun/moon crossfade, transform + opacity only */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out),
+    border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.theme-toggle svg {
+  grid-area: 1 / 1;
+  width: 16px;
+  height: 16px;
+  transition: opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+/* Show the icon of the current theme; the other scales + rotates away */
+:root[data-theme="light"] .i-moon,
+:root:not([data-theme="light"]) .i-sun {
+  opacity: 0;
+}
+
+.i-sun { transform: scale(0.5) rotate(-90deg); }
+.i-moon { transform: scale(1) rotate(0); }
+
+:root[data-theme="light"] .i-sun { transform: scale(1) rotate(0); }
+:root[data-theme="light"] .i-moon { transform: scale(0.5) rotate(90deg); }
+
+.theme-toggle:active { transform: scale(0.92); }
+
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle:hover {
+    color: var(--text-1);
+    border-color: var(--border-strong);
+  }
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+.hero {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: 3.5rem 0 4rem;
+}
+
+.hero__eyebrow { color: var(--text-2); margin-bottom: 1rem; }
+
+.hero__title {
+  font-size: clamp(2.5rem, 7vw, 3.75rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin-bottom: 1.25rem;
+}
+
+.hero__lede {
+  color: var(--text-2);
+  font-size: 1.125rem;
+  max-width: 36rem;
+  margin-bottom: 1.75rem;
+}
+
+.hero__lede em.serif { color: var(--text-1); }
+
+/* Signature element: Swift snippet */
+.hero__code {
+  display: inline-block;
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 10px;
+  padding: 1.1rem 1.35rem;
+  line-height: 1.7;
+  color: var(--code-text);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.c-kw  { color: #ff7ab2; }  /* keyword  — Xcode-dark pink   */
+.c-ty  { color: #6bdfff; }  /* type     — Xcode-dark cyan   */
+.c-str { color: var(--code-str); }
+.c-num { color: #d9c97c; }
+
+/* ==========================================================================
+   Sections
+   ========================================================================== */
+.section {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.section__title {
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+}
+
+/* ==========================================================================
+   Timeline — order carries information (career sequence)
+   ========================================================================== */
+.timeline { list-style: none; }
+
+.timeline__item {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 1.5rem;
+  padding: 1.15rem 0;
+}
+
+.timeline__item + .timeline__item {
+  border-top: 1px solid var(--border);
+}
+
+.timeline__period {
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.2rem;
+}
+
+.timeline__body h3 {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.timeline__client {
+  color: var(--text-3);
+  margin: 0.2rem 0 0.6rem;
+}
+
+.timeline__body ul {
+  list-style: none;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.timeline__body li {
+  padding-left: 1.1rem;
+  position: relative;
+}
+
+.timeline__body li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+
+@media (max-width: 640px) {
+  .timeline__item { grid-template-columns: 1fr; gap: 0.35rem; }
+}
+
+/* ==========================================================================
+   Project card
+   ========================================================================== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.4rem 1.5rem;
+  transition: border-color var(--dur-fast) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { border-color: var(--border-strong); }
+}
+
+.card h3 { font-size: 1.0625rem; font-weight: 500; }
+
+.card__stack { color: var(--accent); margin: 0.35rem 0 1rem; }
+
+.card p:last-child { color: var(--text-2); font-size: 0.9375rem; }
+
+/* ==========================================================================
+   Skills
+   ========================================================================== */
+.skills { display: grid; gap: 0; }
+
+.skills__row {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 1.5rem;
+  padding: 0.6rem 0;
+}
+
+.skills__row + .skills__row { border-top: 1px solid var(--border); }
+
+.skills__row dt {
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-top: 0.2rem;
+}
+
+.skills__row dd { color: var(--text-2); font-size: 0.9375rem; }
+
+@media (max-width: 640px) {
+  .skills__row { grid-template-columns: 1fr; gap: 0.15rem; }
+}
+
+/* ==========================================================================
+   Contact
+   ========================================================================== */
+.contact__lede { color: var(--text-2); margin-bottom: 1.25rem; }
+
+.contact__links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  text-decoration: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 8px;
+  background: var(--text-1);
+  color: var(--bg);
+  transition: transform 160ms var(--ease-out), opacity var(--dur-fast) ease;
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text-1);
+  border: 1px solid var(--border);
+}
+
+/* Arrow nudges toward its destination on hover */
+.btn__arrow {
+  display: inline-block;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { opacity: 0.85; }
+  .btn--ghost:hover { opacity: 1; border-color: var(--border-strong); }
+  .btn--ghost:hover .btn__arrow { transform: translate(2px, -2px); }
+}
+
+/* Press feedback — the interface is listening */
+.btn:active { transform: scale(0.97); }
+
+.btn:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Round the outline on plain text links only — .btn keeps its own radius */
+a:not(.btn):focus-visible { border-radius: 4px; }
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: 1.75rem 0 2.25rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-3);
+}
+
+/* ==========================================================================
+   Motion
+   — Enter animations use strong ease-out (fast start = responsive feel)
+   — Stagger: 60ms between hero items, decorative only, never blocks input
+   — Scroll reveals fire once via IntersectionObserver (script.js)
+   ========================================================================== */
+
+/* Hero page-load stagger */
+.stagger {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: rise 500ms var(--ease-out) forwards;
+  animation-delay: calc(var(--i) * 60ms);
+}
+
+@keyframes rise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll-triggered reveals — hidden state gated behind .js so content
+   stays visible if the script never runs */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Per-item cascade inside revealed sections — --i set in script.js */
+.js .reveal .timeline__item,
+.js .reveal .skills__row {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+.js .reveal.is-visible .timeline__item,
+.js .reveal.is-visible .skills__row {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Theme switch: crossfade colors only while toggling (class added in JS,
+   removed after the transition) — prevents a jarring luminance flip without
+   leaving a permanent color transition on every element. */
+.theme-transition,
+.theme-transition * {
+  transition: background-color 300ms var(--ease-out),
+    border-color 300ms var(--ease-out), color 300ms var(--ease-out);
+}
+
+/* Keep the toggle icon animating on transform + opacity during the switch */
+.theme-transition .theme-toggle svg {
+  transition: opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+/* Reduced motion: keep opacity, drop movement */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .stagger {
+    transform: none;
+    animation: fade 300ms ease forwards;
+  }
+
+  .theme-toggle .i-sun,
+  .theme-toggle .i-moon { transform: none !important; }
+
+  .js .reveal,
+  .js .reveal .timeline__item,
+  .js .reveal .skills__row {
+    transform: none;
+    transition: opacity 300ms ease;
+  }
+
+  .btn:active { transform: none; }
+
+  .btn__arrow { transition: none; }
+  .btn--ghost:hover .btn__arrow { transform: none; }
+
+  @keyframes fade {
+    to { opacity: 1; }
+  }
+}

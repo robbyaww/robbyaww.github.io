@@ -199,6 +199,53 @@ a { color: var(--text-1); }
 .c-str { color: var(--code-str); }
 .c-num { color: #d9c97c; }
 
+/* By the Numbers — headline figures pulled from the copy in Experience,
+   given their own section so they don't compete with the hero code snippet */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.stat { padding: 0 1.25rem; }
+.stat:first-child { padding-left: 0; }
+.stat + .stat { border-left: 1px solid var(--border); }
+
+.stat__value {
+  font-size: clamp(1.625rem, 3.5vw, 2.125rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.stat__label {
+  display: block;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.6875rem;
+  margin-top: 0.4rem;
+}
+
+@media (max-width: 640px) {
+  .stats { grid-template-columns: repeat(2, 1fr); row-gap: 1.5rem; }
+
+  .stat {
+    padding: 0 1.25rem 0 0;
+    border-left: none;
+  }
+
+  .stat:nth-child(2n) {
+    padding-left: 1.25rem;
+    padding-right: 0;
+    border-left: 1px solid var(--border);
+  }
+
+  .stat:nth-child(n + 3) {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+}
+
 /* ==========================================================================
    Sections
    ========================================================================== */
@@ -361,6 +408,8 @@ a { color: var(--text-1); }
   .btn:hover { opacity: 0.85; }
   .btn--ghost:hover { opacity: 1; border-color: var(--border-strong); }
   .btn--ghost:hover .btn__arrow { transform: translate(2px, -2px); }
+  /* Download nudges straight down, matching the direction of the glyph */
+  .btn--ghost:hover .btn__arrow--down { transform: translate(0, 2px); }
 }
 
 /* Press feedback — the interface is listening */
@@ -422,7 +471,8 @@ a:not(.btn):focus-visible { border-radius: 4px; }
 
 /* Per-item cascade inside revealed sections — --i set in script.js */
 .js .reveal .timeline__item,
-.js .reveal .skills__row {
+.js .reveal .skills__row,
+.js .reveal .stat {
   opacity: 0;
   transform: translateY(10px);
   transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
@@ -430,7 +480,8 @@ a:not(.btn):focus-visible { border-radius: 4px; }
 }
 
 .js .reveal.is-visible .timeline__item,
-.js .reveal.is-visible .skills__row {
+.js .reveal.is-visible .skills__row,
+.js .reveal.is-visible .stat {
   opacity: 1;
   transform: translateY(0);
 }
@@ -464,7 +515,8 @@ a:not(.btn):focus-visible { border-radius: 4px; }
 
   .js .reveal,
   .js .reveal .timeline__item,
-  .js .reveal .skills__row {
+  .js .reveal .skills__row,
+  .js .reveal .stat {
     transform: none;
     transition: opacity 300ms ease;
   }
@@ -472,7 +524,8 @@ a:not(.btn):focus-visible { border-radius: 4px; }
   .btn:active { transform: none; }
 
   .btn__arrow { transition: none; }
-  .btn--ghost:hover .btn__arrow { transform: none; }
+  .btn--ghost:hover .btn__arrow,
+  .btn--ghost:hover .btn__arrow--down { transform: none; }
 
   @keyframes fade {
     to { opacity: 1; }

@@ -1,7 +1,7 @@
 // Per-item cascade: index feeds the transition-delay in styles.css.
 document.querySelectorAll(".reveal").forEach((section) => {
   section
-    .querySelectorAll(".timeline__item, .skills__row, .stat")
+    .querySelectorAll(".timeline__item, .skills__row")
     .forEach((el, i) => el.style.setProperty("--i", i));
 });
 

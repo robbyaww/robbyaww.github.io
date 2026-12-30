@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Robby Awalul — Senior iOS Developer</title>
-  <meta name="description" content="Senior iOS Developer with 6+ years building production-grade fintech and banking apps for millions of users. SwiftUI, Clean Architecture, TCA." />
+  <title>Robby Awalul — Senior iOS Engineer</title>
+  <meta name="description" content="Senior iOS Engineer with 6+ years designing, building, and scaling native fintech and banking apps used by millions. Swift, SwiftUI, UIKit, Clean Architecture." />
 
-  <meta property="og:title" content="Robby Awalul — Senior iOS Developer" />
-  <meta property="og:description" content="Senior iOS Developer with 6+ years building production-grade fintech and banking apps for millions of users." />
+  <meta property="og:title" content="Robby Awalul — Senior iOS Engineer" />
+  <meta property="og:description" content="Senior iOS Engineer with 6+ years designing, building, and scaling native fintech and banking apps used by millions." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://robbyaww.github.io/" />
   <meta property="og:image" content="https://robbyaww.github.io/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Robby Awalul — Senior iOS Developer" />
-  <meta name="twitter:description" content="Senior iOS Developer with 6+ years building production-grade fintech and banking apps for millions of users." />
+  <meta name="twitter:title" content="Robby Awalul — Senior iOS Engineer" />
+  <meta name="twitter:description" content="Senior iOS Engineer with 6+ years designing, building, and scaling native fintech and banking apps used by millions." />
   <meta name="twitter:image" content="https://robbyaww.github.io/og-image.png" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230a0a0b'/><circle cx='16' cy='16' r='6' fill='%23f2673f'/></svg>" />
 
@@ -64,12 +64,12 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero">
-      <p class="hero__eyebrow mono stagger" style="--i: 0">Senior iOS Developer · Jakarta, Indonesia</p>
+      <p class="hero__eyebrow mono stagger" style="--i: 0">Senior iOS Engineer · Jakarta, Indonesia</p>
       <h1 class="hero__title stagger" style="--i: 1">Robby Awalul</h1>
       <p class="hero__lede stagger" style="--i: 2">
-        I build and scale iOS apps that <em class="serif">millions</em> of people trust with
-        their money — across fintech, lending, and banking. Currently driving SwiftUI
-        adoption and Clean Architecture standards for Bank DKI Jakarta's mobile platform.
+        I design, build, and scale iOS apps that <em class="serif">millions</em> of people trust with
+        their money, across fintech and banking. Currently co-architecting Vello, Bank
+        Jakarta's new mobile banking app, with SwiftUI and Clean Architecture.
       </p>
       <div class="editor mono stagger" style="--i: 3" aria-hidden="true">
         <div class="editor__bar">
@@ -94,13 +94,13 @@
         <li class="timeline__item">
           <span class="timeline__period mono">2026 — Now</span>
           <div class="timeline__body">
-            <h3>Senior iOS Developer · PT Infosys Solusi Terpadu</h3>
-            <p class="timeline__client mono">Client: Bank DKI Jakarta — Vello Mobile</p>
+            <h3>Senior iOS Developer · Bank Jakarta</h3>
+            <p class="timeline__client mono">Vello Mobile · via PT Infosys Solusi Terpadu</p>
             <ul>
-              <li>Co-architected Bank DKI's new mobile banking app from the ground up — Clean Architecture with SPM modularization, adopted by a 5-engineer iOS team.</li>
-              <li>Implemented AES-GCM encryption with scrypt key derivation for sensitive card data, meeting banking-grade protection requirements.</li>
+              <li>Co-architected Bank Jakarta's new mobile banking app from the ground up: Clean Architecture with SPM modularization, adopted by a 5-engineer iOS team.</li>
               <li>Built the shared SwiftUI design system and a location-aware ATM &amp; branch finder with Core Location.</li>
-              <li>Ensured ISO 27001 / ISO 9000 compliance: Keychain storage, SSL pinning, and biometric auth across all sensitive flows.</li>
+              <li>Maintained code standards through reviews across 10+ PRs per sprint and pre-commit SwiftLint + SwiftFormat hooks; built an in-app mock server so features don't wait on the backend.</li>
+              <li>Secured sensitive flows in line with ISO 27001 / ISO 9000: biometric auth, Keychain, SSL pinning, and AES-GCM encryption with scrypt key derivation for card data.</li>
             </ul>
           </div>
         </li>
@@ -108,12 +108,13 @@
         <li class="timeline__item">
           <span class="timeline__period mono">2024 — 2025</span>
           <div class="timeline__body">
-            <h3>Senior iOS Developer · AMK Technology</h3>
-            <p class="timeline__client mono">Client: Maybank Indonesia — M2U</p>
+            <h3>Senior iOS Developer · Maybank Indonesia</h3>
+            <p class="timeline__client mono">M2U · via AMK Technology</p>
             <ul>
-              <li>Led the Objective-C → Swift migration across the digital credit card module, growing the Swift codebase from ~30% to ~80%.</li>
-              <li>Refactored the module from MVC to MVVM — owning card registration, block/unblock, and transaction history for millions of M2U users.</li>
-              <li>Cut load times by eliminating redundant API calls and implementing pagination; shipped reusable modules adopted by a 10–15 engineer team.</li>
+              <li>Owned the digital credit card module end to end (registration, block/unblock, transaction history) for millions of users, refactoring it from MVC to MVVM.</li>
+              <li>Led the module's Objective-C → Swift migration, growing the Swift codebase from ~30% to ~80%.</li>
+              <li>Cut load times by eliminating redundant API calls and adding pagination; built reusable modules adopted by a 10–15 engineer iOS team.</li>
+              <li>Built the KTA loan feature on WKWebView with a JavaScript bridge, plus push notifications with deep linking for card alerts.</li>
             </ul>
           </div>
         </li>
@@ -124,9 +125,10 @@
             <h3>iOS Developer · KoinWorks</h3>
             <p class="timeline__client mono">Fintech lending — 2M+ registered users</p>
             <ul>
-              <li>Engineered and scaled core lending, portfolio, and dashboard features through 4+ years of rapid product iteration.</li>
-              <li>Owned the full CI/CD pipeline with Fastlane and GitLab CI — sustaining a 99% crash-free rate and a weekly release cadence.</li>
-              <li>Integrated Crashlytics, Analytics, Remote Config, and A/B testing to drive data-informed product decisions.</li>
+              <li>Engineered and scaled core lending, portfolio, and dashboard features through 4+ years of rapid iteration.</li>
+              <li>Owned the full CI/CD pipeline with Fastlane and GitLab CI, from build and code signing to App Store submission, sustaining a 99% crash-free rate and weekly releases.</li>
+              <li>Instrumented the app with Crashlytics, Analytics, Remote Config, and A/B testing, strengthening crash monitoring and improving DAU retention and feature adoption.</li>
+              <li>Worked across Product, Backend, and QA as the team grew from 5 to 15+ engineers.</li>
             </ul>
           </div>
         </li>
@@ -137,7 +139,8 @@
             <h3>iOS Developer · Apple Developer Academy</h3>
             <p class="timeline__client mono">Tangerang, Indonesia</p>
             <ul>
-              <li>Shipped 4 end-to-end iOS apps using Challenge-Based Learning — from user research through App Store delivery.</li>
+              <li>Shipped 4 end-to-end iOS apps using Challenge-Based Learning, from user research through App Store delivery.</li>
+              <li>Built polished, accessible UIs following Apple's HIG with Swift, UIKit, and Core Data.</li>
             </ul>
           </div>
         </li>
@@ -153,7 +156,7 @@
         <p>
           A production-grade playground for modern iOS architecture: Clean Architecture +
           TCA with strict dependency inversion and full unidirectional data flow.
-          Deterministic test coverage via TCA TestStore, all side effects handled
+          Deterministic unit test coverage via TCA TestStore, all side effects handled
           with structured Swift Concurrency.
         </p>
       </div>
@@ -165,11 +168,14 @@
       <dl class="skills">
         <div class="skills__row"><dt class="mono">Languages</dt><dd>Swift, Objective-C</dd></div>
         <div class="skills__row"><dt class="mono">UI</dt><dd>SwiftUI, UIKit</dd></div>
-        <div class="skills__row"><dt class="mono">Architecture</dt><dd>Clean Architecture, MVVM, TCA, Modularization, SOLID</dd></div>
-        <div class="skills__row"><dt class="mono">Async</dt><dd>Swift Concurrency, Combine</dd></div>
-        <div class="skills__row"><dt class="mono">Security</dt><dd>SSL Pinning, Keychain, Biometric Auth, ISO 27001 / 9000</dd></div>
-        <div class="skills__row"><dt class="mono">Testing</dt><dd>Swift Testing, XCTest, Quick &amp; Nimble</dd></div>
-        <div class="skills__row"><dt class="mono">Tooling</dt><dd>Fastlane, GitLab CI, Firebase, SwiftLint, App Store deployment</dd></div>
+        <div class="skills__row"><dt class="mono">Architecture</dt><dd>Clean Architecture, MVVM, TCA, SPM Modularization, SOLID, Design Patterns</dd></div>
+        <div class="skills__row"><dt class="mono">Fundamentals</dt><dd>Data Structures &amp; Algorithms, Object-Oriented &amp; Protocol-Oriented Programming</dd></div>
+        <div class="skills__row"><dt class="mono">Async</dt><dd>Swift Concurrency (async/await, Actors), Combine</dd></div>
+        <div class="skills__row"><dt class="mono">Integration</dt><dd>REST APIs, WKWebView &amp; JavaScript Bridge, Push Notifications, Deep Linking</dd></div>
+        <div class="skills__row"><dt class="mono">Persistence</dt><dd>SwiftData, Core Data, Keychain</dd></div>
+        <div class="skills__row"><dt class="mono">Security</dt><dd>SSL Pinning, AES-GCM Encryption, Biometric Auth, ISO 27001</dd></div>
+        <div class="skills__row"><dt class="mono">Testing</dt><dd>XCTest, Swift Testing, TCA TestStore, Quick &amp; Nimble</dd></div>
+        <div class="skills__row"><dt class="mono">Tooling</dt><dd>Xcode, Git, Fastlane, GitLab CI, TestFlight, Firebase, SwiftLint, SwiftFormat</dd></div>
       </dl>
     </section>
 
